@@ -8,9 +8,9 @@ import {
   backgrounds,
   publishedText,
 } from "../src/utils/model.ts";
-import moods from "../src/data/themes.json" with { type: "json" };
+import themes from "../src/data/themes.json" with { type: "json" };
 import { existsSync } from "node:fs";
-test("52 weeks and six categories", () => {
+test("52 weeks and 12 monthly sermon themes", () => {
   assert.equal(list.length, 52);
   for (const key of ["id", "referenceMn", "referenceKo"])
     assert.equal(new Set(list.map((x) => x[key])).size, 52);
@@ -19,7 +19,21 @@ test("52 weeks and six categories", () => {
     assert.ok(v.themeMn && v.themeKo && v.categories.length);
     assert.equal(publishedText(v), v.textMn);
   });
-  for (const m of moods) assert.ok(list.some((v) => v.categories.includes(m)));
+  assert.equal(themes.length, 12);
+  themes.forEach((t, i) => {
+    assert.equal(t.month, i + 1);
+    assert.ok(t.ko && t.mn);
+    const key = "2027-" + String(i + 1).padStart(2, "0");
+    const weeks = list.filter((v) => v.categories.includes(key));
+    assert.equal(weeks.length, [5, 4, 4, 4, 5, 4, 4, 5, 4, 5, 4, 4][i]);
+    for (const v of weeks)
+      assert.equal(
+        new Date(Date.UTC(2027, 0, 3 + (v.week - 1) * 7))
+          .toISOString()
+          .slice(0, 7),
+        key,
+      );
+  });
   for (const bg of backgrounds)
     assert.ok(existsSync("public/backgrounds/" + bg + ".png"));
 });

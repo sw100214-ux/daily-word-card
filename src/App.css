@@ -43,7 +43,7 @@ nav {
   left: 0;
   right: 0;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   background: white;
   z-index: 4;
@@ -138,12 +138,56 @@ nav span {
 .grid .panel {
   max-width: 380px;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
+.months {
+  display: grid;
+  gap: 12px;
 }
+.month {
+  background: white;
+  border: 1px solid #dce3d9;
+  border-radius: 16px;
+}
+.month h2 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+.month h2 button {
+  width: 100%;
+  border: none;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  padding: 16px 12px;
+}
+.month h2 button[aria-expanded="true"] {
+  background: #e3eddf;
+}
+.month h2 span:first-child {
+  color: #326449;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.month h2 strong {
+  font-weight: 600;
+  word-break: keep-all;
+}
+.month .grid {
+  padding: 12px;
+  gap: 10px;
+}
+.month time {
+  margin-right: 10px;
+  color: #245b45;
+  font-weight: 650;
+}
+nav button:nth-child(4) .short {
+  overflow: visible;
+  white-space: normal;
+  word-break: keep-all;
+}
+
 .styles,
 .swatches {
   display: grid;
@@ -244,9 +288,6 @@ nav span {
     background: #dfead9;
     color: #215638;
   }
-  nav button:last-child {
-    margin-top: 24px;
-  }
   .p4 {
     grid-template-columns: 1fr 365px;
   }
@@ -280,7 +321,7 @@ nav .short {
     font-size: 11px;
   }
   nav {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

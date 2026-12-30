@@ -2,7 +2,8 @@ import { PhotoPicker } from "./components/PhotoPicker";
 import { useRef, useEffect, useMemo, useState } from "react";
 import mn from "./locales/mn.json";
 import ko from "./locales/ko.json";
-import moods from "./data/themes.json";
+import plan from "./data/weekly-plan-2027.json";
+import themes from "./data/themes.json";
 import {
   album,
   publishedText,
@@ -88,8 +89,8 @@ function App() {
   const [annualIndex] = useState(annualChoice);
   const [day, setDay] = useState(() => dateKey()),
     now = homeSchedule(day, annualIndex);
-  const [page, setPage] = useState(0),
-    [mood, setMood] = useState(0);
+  const [page, setPage] = useState(0);
+  const [expanded, setExpanded] = useState<number[]>([Number(day.slice(5, 7))]);
   const [cardState, setCard] = useState(() => initial(now.index, now.bg));
   const homeCard = useMemo(
     () => initial(now.index, now.bg),
@@ -267,6 +268,34 @@ function App() {
       </label>
     );
   }
+  function weeklyCards(month?: number) {
+    return (
+      <div className="grid">
+        {list.map((x, i) => {
+          const date = plan[i].start;
+          if (month && Number(date.slice(5, 7)) !== month) return null;
+          return (
+            <button
+              key={x.id}
+              className={i === cardState.index ? "active" : ""}
+              onClick={() => choose(i)}
+            >
+              <small>
+                {month && (
+                  <time dateTime={date}>
+                    {date.slice(5).replace("-", "/")}{" "}
+                  </time>
+                )}
+                {i + 1} {t.week}
+              </small>
+              <strong>{lang === "mn" ? x.themeMn : x.themeKo}</strong>
+              {x.referenceMn}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
   const editor = (
     <section className="panel">
       {note}
@@ -361,7 +390,7 @@ function App() {
       </header>
       <div className="shell">
         <nav>
-          {[0, 1, 2, 3, 4, 6, 7].map((i) => (
+          {[0, 1, 2, 3, 4].map((i) => (
             <button
               key={i}
               className={i === (page === 5 ? 4 : page) ? "active" : ""}
@@ -507,37 +536,40 @@ function App() {
             </div>
           )}
           {page === 3 && (
-            <div className="chips">
-              {t.moods.map((m, i) => (
-                <button
-                  key={m}
-                  className={i === mood ? "active" : ""}
-                  onClick={() => setMood(i)}
-                >
-                  {m}
-                </button>
-              ))}
+            <div className="months">
+              {themes.map(({ month, ko, mn }) => {
+                const open = expanded.includes(month);
+                return (
+                  <section className="month" key={month}>
+                    <h2>
+                      <button
+                        aria-expanded={open}
+                        aria-controls={"month-" + month}
+                        onClick={() =>
+                          setExpanded((old) =>
+                            old.includes(month)
+                              ? old.filter((m) => m !== month)
+                              : [...old, month],
+                          )
+                        }
+                      >
+                        <span>
+                          {month}
+                          {t.monthSuffix}
+                        </span>
+                        <strong>{lang === "ko" ? ko : mn}</strong>
+                        <span aria-hidden>{open ? "−" : "+"}</span>
+                      </button>
+                    </h2>
+                    <div hidden={!open} id={"month-" + month}>
+                      {open && weeklyCards(month)}
+                    </div>
+                  </section>
+                );
+              })}
             </div>
           )}
-          {(page === 2 || page === 3) && (
-            <div className="grid">
-              {list.map((x, i) =>
-                page === 3 && !x.categories.includes(moods[mood]) ? null : (
-                  <button
-                    key={x.id}
-                    className={i === cardState.index ? "active" : ""}
-                    onClick={() => choose(i)}
-                  >
-                    <small>
-                      {i + 1} {t.week}
-                    </small>
-                    <strong>{lang === "mn" ? x.themeMn : x.themeKo}</strong>
-                    {x.referenceMn}
-                  </button>
-                ),
-              )}
-            </div>
-          )}
+          {page === 2 && weeklyCards()}
           {page === 6 && (
             <>
               <p>{t.privacy}</p>
