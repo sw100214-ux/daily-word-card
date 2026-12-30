@@ -434,15 +434,15 @@ function App() {
               </div>
               {page === 0 && (
                 <section className="welcome">
-                  <small>
-                    {now.annual ? (
-                      t.annual
-                    ) : (
-                      <>
-                        2027 / {v.week} {t.week}
-                      </>
-                    )}
-                  </small>
+                  <div className="motto">
+                    <span>{t.mottoLabel}</span> {t.motto}{" "}
+                    <span>{t.mottoRef}</span>
+                  </div>
+                  {!now.annual && (
+                    <small>
+                      2027 / {v.week} {t.week}
+                    </small>
+                  )}
                   <h1>
                     {name && name + ", "}
                     {t.title}
@@ -518,7 +518,7 @@ function App() {
                   </button>
                   {cardState.index !== now.index && (
                     <button onClick={() => choose(now.index)}>
-                      {now.annual ? t.annual : t.today}
+                      {now.annual ? t.backAnnual : t.today}
                     </button>
                   )}
                 </section>

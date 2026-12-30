@@ -80,10 +80,13 @@
   ],
   "localReading": "로컬 열람용 본문입니다. 저장하는 카드에는 포함되지 않습니다.",
   "source": "출처",
-  "annual": "2027년 나의 올해 말씀",
   "church": "교회 사진과 개인 사진",
   "churchFile": "교회 사진 불러오기",
   "localPhoto": "사진을 서버에 보내지 않습니다. 앨범에 저장하면 이 브라우저를 함께 쓰는 사람도 볼 수 있습니다.",
   "reviewOnly": "로컬 열람용",
-  "monthSuffix": "월"
+  "monthSuffix": "월",
+  "mottoLabel": "2027 교회 표어",
+  "motto": "견고한 믿음 위에 서 새로운 창조의 역사를 증거하는 교회",
+  "mottoRef": "(골 2:6-7)",
+  "backAnnual": "올해의 말씀으로 돌아가기"
 }
