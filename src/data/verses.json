@@ -1,0 +1,834 @@
+[
+  {
+    "id": "2027-01",
+    "week": 1,
+    "themeKo": "성육신",
+    "themeMn": "Хүн болсон Үг",
+    "referenceKo": "요한복음 1:14",
+    "referenceMn": "Иохан 1:14",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-02",
+    "week": 2,
+    "themeKo": "창조",
+    "themeMn": "Бүтээл",
+    "referenceKo": "창세기 1:3",
+    "referenceMn": "Эхлэл 1:3",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-03",
+    "week": 3,
+    "themeKo": "순종",
+    "themeMn": "Дуулгавартай байдал",
+    "referenceKo": "사무엘상 3:10",
+    "referenceMn": "1 Самуел 3:10",
+    "textMn": "",
+    "categories": [
+      "renewal"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-04",
+    "week": 4,
+    "themeKo": "회개",
+    "themeMn": "Гэмшил",
+    "referenceKo": "마가복음 1:15",
+    "referenceMn": "Марк 1:15",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-05",
+    "week": 5,
+    "themeKo": "경외",
+    "themeMn": "Эмээл хүндлэл",
+    "referenceKo": "시편 111:10",
+    "referenceMn": "Дуулал 111:10",
+    "textMn": "",
+    "categories": [
+      "renewal"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-06",
+    "week": 6,
+    "themeKo": "영광",
+    "themeMn": "Алдар суу",
+    "referenceKo": "고린도후서 4:6",
+    "referenceMn": "2 Коринт 4:6",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-07",
+    "week": 7,
+    "themeKo": "언약",
+    "themeMn": "Гэрээ",
+    "referenceKo": "창세기 9:13",
+    "referenceMn": "Эхлэл 9:13",
+    "textMn": "",
+    "categories": [
+      "anxiety"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-08",
+    "week": 8,
+    "themeKo": "믿음",
+    "themeMn": "Итгэл",
+    "referenceKo": "로마서 4:20",
+    "referenceMn": "Ром 4:20",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-09",
+    "week": 9,
+    "themeKo": "십자가",
+    "themeMn": "Загалмай",
+    "referenceKo": "고린도전서 1:18",
+    "referenceMn": "1 Коринт 1:18",
+    "textMn": "",
+    "categories": [
+      "anxiety"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-10",
+    "week": 10,
+    "themeKo": "영생",
+    "themeMn": "Мөнх амь",
+    "referenceKo": "요한복음 3:16",
+    "referenceMn": "Иохан 3:16",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-11",
+    "week": 11,
+    "themeKo": "희생",
+    "themeMn": "Золиос",
+    "referenceKo": "요한복음 12:24",
+    "referenceMn": "Иохан 12:24",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-12",
+    "week": 12,
+    "themeKo": "겸손",
+    "themeMn": "Даруу байдал",
+    "referenceKo": "빌립보서 2:8",
+    "referenceMn": "Филиппой 2:8",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-13",
+    "week": 13,
+    "themeKo": "부활",
+    "themeMn": "Амилалт",
+    "referenceKo": "요한복음 20:18",
+    "referenceMn": "Иохан 20:18",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-14",
+    "week": 14,
+    "themeKo": "파송",
+    "themeMn": "Илгээлт",
+    "referenceKo": "요한복음 20:21",
+    "referenceMn": "Иохан 20:21",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-15",
+    "week": 15,
+    "themeKo": "증인",
+    "themeMn": "Гэрч",
+    "referenceKo": "누가복음 24:48",
+    "referenceMn": "Лук 24:48",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-16",
+    "week": 16,
+    "themeKo": "구원",
+    "themeMn": "Аврал",
+    "referenceKo": "사도행전 4:12",
+    "referenceMn": "Үйлс 4:12",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-17",
+    "week": 17,
+    "themeKo": "연합",
+    "themeMn": "Нэгдэл",
+    "referenceKo": "요한복음 15:5",
+    "referenceMn": "Иохан 15:5",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-18",
+    "week": 18,
+    "themeKo": "사랑",
+    "themeMn": "Хайр",
+    "referenceKo": "요한복음 15:12",
+    "referenceMn": "Иохан 15:12",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-19",
+    "week": 19,
+    "themeKo": "성결",
+    "themeMn": "Ариун байдал",
+    "referenceKo": "요한복음 17:17",
+    "referenceMn": "Иохан 17:17",
+    "textMn": "",
+    "categories": [
+      "renewal"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-20",
+    "week": 20,
+    "themeKo": "성령",
+    "themeMn": "Ариун Сүнс",
+    "referenceKo": "사도행전 2:17",
+    "referenceMn": "Үйлс 2:17",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-21",
+    "week": 21,
+    "themeKo": "양자 됨",
+    "themeMn": "Үрчлэл",
+    "referenceKo": "로마서 8:14",
+    "referenceMn": "Ром 8:14",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-22",
+    "week": 22,
+    "themeKo": "생명",
+    "themeMn": "Амь",
+    "referenceKo": "시편 139:14",
+    "referenceMn": "Дуулал 139:14",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-23",
+    "week": 23,
+    "themeKo": "갱신",
+    "themeMn": "Шинэчлэл",
+    "referenceKo": "고린도후서 4:16",
+    "referenceMn": "2 Коринт 4:16",
+    "textMn": "",
+    "categories": [
+      "renewal"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-24",
+    "week": 24,
+    "themeKo": "새 창조",
+    "themeMn": "Шинэ бүтээл",
+    "referenceKo": "고린도후서 5:17",
+    "referenceMn": "2 Коринт 5:17",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-25",
+    "week": 25,
+    "themeKo": "신뢰",
+    "themeMn": "Найдвар тавих",
+    "referenceKo": "마가복음 4:40",
+    "referenceMn": "Марк 4:40",
+    "textMn": "",
+    "categories": [
+      "anxiety"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-26",
+    "week": 26,
+    "themeKo": "신실하심",
+    "themeMn": "Итгэмжит байдал",
+    "referenceKo": "예레미야애가 3:23",
+    "referenceMn": "Гашуудал 3:23",
+    "textMn": "",
+    "categories": [
+      "anxiety"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-27",
+    "week": 27,
+    "themeKo": "은혜",
+    "themeMn": "Нигүүлсэл",
+    "referenceKo": "고린도후서 12:9",
+    "referenceMn": "2 Коринт 12:9",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-28",
+    "week": 28,
+    "themeKo": "택하심",
+    "themeMn": "Сонголт",
+    "referenceKo": "에베소서 1:4",
+    "referenceMn": "Ефес 1:4",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-29",
+    "week": 29,
+    "themeKo": "공동체",
+    "themeMn": "Хамт олон",
+    "referenceKo": "에베소서 2:22",
+    "referenceMn": "Ефес 2:22",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-30",
+    "week": 30,
+    "themeKo": "내주",
+    "themeMn": "Дотор оршихуй",
+    "referenceKo": "에베소서 3:17",
+    "referenceMn": "Ефес 3:17",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-31",
+    "week": 31,
+    "themeKo": "성화",
+    "themeMn": "Ариусал",
+    "referenceKo": "에베소서 4:15",
+    "referenceMn": "Ефес 4:15",
+    "textMn": "",
+    "categories": [
+      "renewal"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-32",
+    "week": 32,
+    "themeKo": "생명의 떡",
+    "themeMn": "Амийн талх",
+    "referenceKo": "요한복음 6:35",
+    "referenceMn": "Иохан 6:35",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-33",
+    "week": 33,
+    "themeKo": "지혜",
+    "themeMn": "Мэргэн ухаан",
+    "referenceKo": "열왕기상 3:9",
+    "referenceMn": "1 Хаад 3:9",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-34",
+    "week": 34,
+    "themeKo": "영적 강건함",
+    "themeMn": "Сүнсний хүч",
+    "referenceKo": "에베소서 6:10",
+    "referenceMn": "Ефес 6:10",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-35",
+    "week": 35,
+    "themeKo": "말씀의 실천",
+    "themeMn": "Үгийг хэрэгжүүлэх",
+    "referenceKo": "야고보서 1:22",
+    "referenceMn": "Иаков 1:22",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-36",
+    "week": 36,
+    "themeKo": "행함",
+    "themeMn": "Үйлс",
+    "referenceKo": "야고보서 2:17",
+    "referenceMn": "Иаков 2:17",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-37",
+    "week": 37,
+    "themeKo": "제자도",
+    "themeMn": "Дагалдагч байх",
+    "referenceKo": "마가복음 8:34",
+    "referenceMn": "Марк 8:34",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-38",
+    "week": 38,
+    "themeKo": "섬김",
+    "themeMn": "Үйлчлэл",
+    "referenceKo": "마가복음 9:35",
+    "referenceMn": "Марк 9:35",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-39",
+    "week": 39,
+    "themeKo": "중보기도",
+    "themeMn": "Зуучлан залбирах",
+    "referenceKo": "야고보서 5:16",
+    "referenceMn": "Иаков 5:16",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-40",
+    "week": 40,
+    "themeKo": "돌보심",
+    "themeMn": "Халамж",
+    "referenceKo": "시편 8:4",
+    "referenceMn": "Дуулал 8:4",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-41",
+    "week": 41,
+    "themeKo": "긍휼",
+    "themeMn": "Өршөөл",
+    "referenceKo": "히브리서 4:16",
+    "referenceMn": "Еврей 4:16",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-42",
+    "week": 42,
+    "themeKo": "대속",
+    "themeMn": "Золилт",
+    "referenceKo": "마가복음 10:45",
+    "referenceMn": "Марк 10:45",
+    "textMn": "",
+    "categories": [
+      "renewal"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-43",
+    "week": 43,
+    "themeKo": "하나님과의 만남",
+    "themeMn": "Бурхантай уулзах",
+    "referenceKo": "욥기 42:5",
+    "referenceMn": "Иов 42:5",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-44",
+    "week": 44,
+    "themeKo": "하나님 사랑",
+    "themeMn": "Бурханыг хайрлах",
+    "referenceKo": "신명기 6:5",
+    "referenceMn": "Дэд хууль 6:5",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-45",
+    "week": 45,
+    "themeKo": "헌신",
+    "themeMn": "Зориулалт",
+    "referenceKo": "마가복음 12:44",
+    "referenceMn": "Марк 12:44",
+    "textMn": "",
+    "categories": [
+      "decision"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-46",
+    "week": 46,
+    "themeKo": "소망",
+    "themeMn": "Найдвар",
+    "referenceKo": "히브리서 10:23",
+    "referenceMn": "Еврей 10:23",
+    "textMn": "",
+    "categories": [
+      "anxiety"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-47",
+    "week": 47,
+    "themeKo": "찬양",
+    "themeMn": "Магтаал",
+    "referenceKo": "요엘 2:26",
+    "referenceMn": "Иоел 2:26",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-48",
+    "week": 48,
+    "themeKo": "이웃 사랑",
+    "themeMn": "Бусдыг хайрлах",
+    "referenceKo": "데살로니가전서 3:12",
+    "referenceMn": "1 Тесалоник 3:12",
+    "textMn": "",
+    "categories": [
+      "courage"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-49",
+    "week": 49,
+    "themeKo": "구원의 완성",
+    "themeMn": "Авралын бүрэн биелэл",
+    "referenceKo": "빌립보서 1:6",
+    "referenceMn": "Филиппой 1:6",
+    "textMn": "",
+    "categories": [
+      "comfort"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-50",
+    "week": 50,
+    "themeKo": "기쁨",
+    "themeMn": "Баяр хөөр",
+    "referenceKo": "빌립보서 4:4",
+    "referenceMn": "Филиппой 4:4",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-51",
+    "week": 51,
+    "themeKo": "약속의 성취",
+    "themeMn": "Амлалтын биелэл",
+    "referenceKo": "누가복음 1:45",
+    "referenceMn": "Лук 1:45",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  },
+  {
+    "id": "2027-52",
+    "week": 52,
+    "themeKo": "감사",
+    "themeMn": "Талархал",
+    "referenceKo": "골로새서 3:17",
+    "referenceMn": "Колоссай 3:17",
+    "textMn": "",
+    "categories": [
+      "thanks"
+    ],
+    "version": "АБ2013",
+    "source": "",
+    "verified": false,
+    "rightsStatus": "pending"
+  }
+]
