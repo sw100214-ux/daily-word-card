@@ -79,7 +79,7 @@ nav span {
   height: auto;
   border-radius: 18px;
 }
-.preview img {
+.preview :is(img, canvas) {
   width: auto;
   max-width: 100%;
   max-height: 52svh;
@@ -180,7 +180,7 @@ nav span {
     position: sticky;
     top: 18px;
   }
-  .preview img {
+  .preview :is(img, canvas) {
     max-height: 72svh;
   }
   .welcome {
@@ -253,10 +253,10 @@ nav span {
   .panel {
     padding: 24px;
   }
-  .preview img {
+  .preview :is(img, canvas) {
     max-height: 80svh;
   }
-  .p0 .preview img {
+  .p0 .preview :is(img, canvas) {
     transform: rotate(3deg);
   }
   .welcome button {
@@ -282,4 +282,38 @@ nav .short {
   nav {
     grid-template-columns: repeat(6, 1fr);
   }
+}
+
+.reading {
+  border-left: 3px solid #73966e;
+  padding-left: 14px;
+  overflow-wrap: anywhere;
+}
+.reading p {
+  white-space: pre-wrap;
+  font:
+    500 20px/1.7 WordSerif,
+    serif;
+  margin: 12px 0;
+}
+.picker {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.picker legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.picker img {
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.file:focus-within {
+  outline: 2px solid #235941;
+}
+.welcome .reading {
+  text-align: left;
 }

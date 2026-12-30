@@ -22,13 +22,14 @@ export function schedule(day: string) {
     outside: day !== date,
   };
 }
-export function approved(v: (typeof list)[number]) {
-  return rights.web &&
-    rights.png &&
+export function publishedText(v: (typeof list)[number]) {
+  return rights.publishWeb &&
+    rights.publishPng &&
     rights.attribution &&
     v.source &&
     v.verified &&
-    v.rightsStatus === "approved"
+    v.rightsStatus === "notice_planned" &&
+    rights.noticeStatus === "planned"
     ? v.textMn
     : "";
 }
@@ -53,7 +54,16 @@ export const presets = [
   light: 100 + i * 2,
 }));
 export function initial(index: number, bg: string) {
-  return { index, bg, photo: "", note: "", id: "", tall: false, ...presets[0] };
+  return {
+    index,
+    bg,
+    photo: "",
+    churchPhoto: false,
+    note: "",
+    id: "",
+    tall: false,
+    ...presets[0],
+  };
 }
 export type Card = ReturnType<typeof initial>;
 export type Entry = { card: Card; png: Blob };
@@ -81,4 +91,10 @@ export async function album(
     tx.oncomplete = () => resolve(query.result.reverse());
     db.close();
   });
+}
+
+export function homeSchedule(day: string, annualIndex: number) {
+  const current = schedule(day);
+  const annual = day < plan[1].start;
+  return { ...current, annual, index: annual ? annualIndex : current.index };
 }

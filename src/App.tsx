@@ -1,21 +1,22 @@
-import { useEffect, useState } from "react";
+import { PhotoPicker } from "./components/PhotoPicker";
+import { useRef, useEffect, useMemo, useState } from "react";
 import mn from "./locales/mn.json";
 import ko from "./locales/ko.json";
 import moods from "./data/themes.json";
 import {
   album,
-  approved,
+  publishedText,
   backgrounds,
   dateKey,
   initial,
   list,
   presets,
-  schedule,
+  homeSchedule,
   url,
   type Card,
   type Entry,
 } from "./utils/model";
-import { render } from "./utils/render";
+import { render, showReading } from "./utils/render";
 import { Photo } from "./components/Photo";
 import "./App.css";
 
@@ -53,15 +54,48 @@ function pref(key: string) {
     return "";
   }
 }
+function annualChoice() {
+  const key = "annual-word-2027";
+  const saved = pref(key);
+  const index = list.findIndex((x) => x.id === saved);
+  if (index >= 0) return index;
+  const choice = Math.floor(Math.random() * list.length);
+  try {
+    localStorage.setItem(key, list[choice].id);
+  } catch {
+    /* In-memory choice for this visit. */
+  }
+  return choice;
+}
+type Reading = { body: string; source: string; reference: string };
 function App() {
+  const [readings, setReadings] = useState<Record<string, Reading>>({});
+  useEffect(() => {
+    if (import.meta.env.DEV) {
+      fetch(import.meta.env.BASE_URL + "local-reading.json")
+        .then((r) => {
+          if (!r.ok) throw Error();
+          return r.json();
+        })
+        .then(setReadings)
+        .catch(() => setError(true));
+    }
+  }, []);
+
   const [lang, setLang] = useState(() => (pref("lang") === "ko" ? "ko" : "mn")),
     t = lang === "mn" ? mn : ko;
   const [name, setName] = useState(() => pref("name"));
+  const [annualIndex] = useState(annualChoice);
   const [day, setDay] = useState(() => dateKey()),
-    now = schedule(day);
+    now = homeSchedule(day, annualIndex);
   const [page, setPage] = useState(0),
     [mood, setMood] = useState(0);
   const [cardState, setCard] = useState(() => initial(now.index, now.bg));
+  const homeCard = useMemo(
+    () => initial(now.index, now.bg),
+    [now.index, now.bg],
+  );
+  const displayed = page === 0 ? homeCard : cardState;
   const [entries, setEntries] = useState<Entry[]>([]),
     [error, setError] = useState(false);
   const [preview, setPreview] = useState<{
@@ -73,8 +107,35 @@ function App() {
     preview?.card === cardState && preview.locale === t
       ? preview.png
       : undefined;
-  const v = list[cardState.index],
+  const v = list[displayed.index],
     theme = lang === "mn" ? v.themeMn : v.themeKo;
+  const local = readings[v.id];
+  const reading =
+    local?.reference === v.referenceMn && !publishedText(v) ? local : null;
+  const screen = useRef<HTMLCanvasElement>(null);
+  const reviewBody =
+    page === 0 || page === 1 || page === 4 ? reading?.body : undefined;
+  useEffect(() => {
+    const target = screen.current;
+    if (!target || !reviewBody) return;
+    let active = true;
+    const timer = setTimeout(() => {
+      showReading(displayed, t, reviewBody)
+        .then((canvas) => {
+          if (!active) return;
+          target.width = canvas.width;
+          target.height = canvas.height;
+          target.getContext("2d")!.drawImage(canvas, 0, 0);
+        })
+        .catch(() => {
+          if (active) setError(true);
+        });
+    }, 60);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [displayed, t, reviewBody]);
   function patch(p: Partial<Card>) {
     setCard((old) => ({ ...old, ...p }));
   }
@@ -105,10 +166,10 @@ function App() {
     let active = true;
     const timer = setTimeout(
       () =>
-        render(cardState, t)
+        render(displayed, t)
           .then((png) => {
             if (active) {
-              setPreview({ card: cardState, locale: t, png });
+              setPreview({ card: displayed, locale: t, png });
               setError(false);
             }
           })
@@ -121,7 +182,7 @@ function App() {
       active = false;
       clearTimeout(timer);
     };
-  }, [cardState, t]);
+  }, [displayed, t]);
   useEffect(() => {
     if (page === 6)
       album("all")
@@ -175,7 +236,7 @@ function App() {
         <Icon i={6} />
         {cardState.id ? t.update : t.save}
       </button>
-      <small>{!approved(v) && t.draft}</small>
+      <small>{!publishedText(v) && t.draft}</small>
     </>
   );
   function select(
@@ -216,31 +277,21 @@ function App() {
           <button
             key={b}
             className={!cardState.photo && cardState.bg === b ? "active" : ""}
-            onClick={() => patch({ bg: b, photo: "" })}
+            onClick={() => patch({ bg: b, photo: "", churchPhoto: false })}
           >
             <img src={url(b)} alt={t.colors[i]} />
           </button>
         ))}
       </div>
-      <button onClick={() => patch({ bg: now.bg, photo: "" })}>
+      <button
+        onClick={() => patch({ bg: now.bg, photo: "", churchPhoto: false })}
+      >
         {t.auto} · {t.colors[backgrounds.indexOf(now.bg)]}
       </button>
-      <label className="file">
-        {t.photo} ＋
-        <input
-          type="file"
-          accept="image/*"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => patch({ photo: String(reader.result) });
-            reader.onerror = () => setError(true);
-            reader.readAsDataURL(file);
-            e.target.value = "";
-          }}
-        />
-      </label>
+      <PhotoPicker
+        t={t}
+        onPick={(photo, churchPhoto) => patch({ photo, churchPhoto })}
+      />
       <details open>
         <summary>{t.style}</summary>
         <div className="styles">
@@ -329,27 +380,76 @@ function App() {
           {[0, 1, 4, 5].includes(page) && (
             <div className={"split p" + page}>
               <div className="preview">
-                {preview && !error && (
-                  <Photo
-                    blob={preview.png}
-                    alt={theme + " · " + v.referenceMn}
+                {reviewBody && (
+                  <canvas
+                    key={v.id}
+                    ref={screen}
+                    className="card"
+                    role="img"
+                    aria-label={v.referenceMn + " " + reviewBody}
+                    width={1080}
+                    height={displayed.tall ? 1920 : 1350}
                   />
                 )}
+                {reviewBody && page === 4 && <small>{t.localReading}</small>}
+                {!reviewBody &&
+                  preview &&
+                  (preview.card === displayed ||
+                    (page === 4 && preview.card.index === displayed.index)) &&
+                  !error && (
+                    <Photo
+                      blob={preview.png}
+                      alt={theme + " · " + v.referenceMn}
+                    />
+                  )}
               </div>
               {page === 0 && (
                 <section className="welcome">
                   <small>
-                    2027 / {v.week} {t.week}
+                    {now.annual ? (
+                      t.annual
+                    ) : (
+                      <>
+                        2027 / {v.week} {t.week}
+                      </>
+                    )}
                   </small>
                   <h1>
                     {name && name + ", "}
                     {t.title}
                   </h1>
-                  <p>{t.intro}</p>
+                  <strong>
+                    {theme} · {v.referenceMn} · {v.version}
+                  </strong>
+                  {reading ? (
+                    <article className="reading">
+                      <p lang="mn">{reading.body}</p>
+                      <small>{t.localReading}</small>
+                    </article>
+                  ) : (
+                    <div>
+                      <p lang="mn">{publishedText(v) || t.pending}</p>
+                      {publishedText(v) && (
+                        <small>
+                          {t.source} · {v.source}
+                        </small>
+                      )}
+                    </div>
+                  )}
                   <button className="primary" onClick={() => choose(now.index)}>
                     {t.read} →
                   </button>
-                  <button onClick={() => go(4)}>
+                  <button
+                    onClick={() => {
+                      if (
+                        cardState.index !== now.index ||
+                        cardState.id ||
+                        cardState.bg !== now.bg
+                      )
+                        setCard(homeCard);
+                      go(4);
+                    }}
+                  >
                     <Icon i={4} />
                     {t.nav[4]}
                   </button>
@@ -365,13 +465,32 @@ function App() {
                   <strong>
                     {v.referenceMn} · {v.version}
                   </strong>
-                  <p>{approved(v) || t.pending}</p>
+                  {reading ? (
+                    <article className="reading">
+                      <small>{t.localReading}</small>
+                      <p lang="mn">{reading.body}</p>
+                      <small>
+                        {t.source} · {reading.source}
+                      </small>
+                    </article>
+                  ) : (
+                    <div>
+                      <p lang="mn">{publishedText(v) || t.pending}</p>
+                      {publishedText(v) && (
+                        <small>
+                          {t.source} · {v.source}
+                        </small>
+                      )}
+                    </div>
+                  )}
                   {note}
                   <button className="primary" onClick={() => go(4)}>
                     {t.nav[4]} →
                   </button>
                   {cardState.index !== now.index && (
-                    <button onClick={() => choose(now.index)}>{t.today}</button>
+                    <button onClick={() => choose(now.index)}>
+                      {now.annual ? t.annual : t.today}
+                    </button>
                   )}
                 </section>
               )}

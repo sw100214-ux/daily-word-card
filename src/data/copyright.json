@@ -1,6 +1,8 @@
 {
   "version": "Ариун Библи 2013",
-  "web": false,
-  "png": false,
-  "attribution": ""
+  "publishWeb": true,
+  "publishPng": true,
+  "attribution": "Ариун Библи 2013 · mongol.bible",
+  "permissionConfirmed": false,
+  "noticeStatus": "planned"
 }
