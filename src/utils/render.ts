@@ -2,6 +2,7 @@ import { drawFrame, symbols } from "./ornaments";
 import { publishedText, list, url, type Card } from "./model";
 import rights from "../data/copyright.json";
 import mn from "../locales/mn.json";
+import { seasonalBands } from "./seasonalBands";
 async function draw(c: Card, t: typeof mn, reviewBody = "") {
   const img = new Image();
   img.src = c.photo || url(c.bg);
@@ -21,7 +22,27 @@ async function draw(c: Card, t: typeof mn, reviewBody = "") {
   const w = img.width * scale,
     y = img.height * scale;
   const church = Boolean(c.photo && c.churchPhoto);
-  if (church && c.tall && img.width / img.height === 0.8) {
+  if (!c.photo) {
+    // Fit the full width, extending only the blank writing area between the artwork.
+    for (const band of seasonalBands(
+      img.naturalWidth,
+      img.naturalHeight,
+      canvas.width,
+      h,
+    )) {
+      ctx.drawImage(
+        img,
+        0,
+        band.sourceY,
+        img.naturalWidth,
+        band.sourceHeight,
+        0,
+        band.y,
+        canvas.width,
+        band.height,
+      );
+    }
+  } else if (church && c.tall && img.width / img.height === 0.8) {
     // Keep the full building at its original aspect ratio. Extend only the empty sky.
     const sky = Math.round(img.height * 0.32);
     const seam = h - Math.round(((img.height - sky) * 1080) / img.width);

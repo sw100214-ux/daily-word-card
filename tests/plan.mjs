@@ -80,3 +80,30 @@ test("annual word until second Sunday in Ulaanbaatar, unchanged calendar", () =>
     1,
   );
 });
+
+import { seasonalBands } from "../src/utils/seasonalBands.ts";
+test("seasonal art preserves both ends and fills the frame without cropping", () => {
+  for (const [w, h] of [
+    [895, 1120],
+    [1080, 1350],
+    [2160, 2700],
+  ]) {
+    assert.equal(seasonalBands(w, h, 1080, 1350).length, 1);
+    const parts = seasonalBands(w, h, 1080, 1920);
+    assert.equal(parts.length, 3);
+    let sy = 0,
+      y = 0;
+    for (const [i, part] of parts.entries()) {
+      assert.equal(part.sourceY, sy);
+      assert.equal(part.y, y);
+      if (i !== 1)
+        assert.ok(
+          Math.abs((part.sourceHeight * 1080) / w - part.height) <= 0.5,
+        );
+      sy += part.sourceHeight;
+      y += part.height;
+    }
+    assert.equal(sy, h);
+    assert.equal(y, 1920);
+  }
+});
