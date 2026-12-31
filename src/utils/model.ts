@@ -36,23 +36,6 @@ export function publishedText(v: (typeof list)[number]) {
 export const backgrounds = ["green", "purple", "white", "red"];
 export const url = (bg: string) =>
   import.meta.env.BASE_URL + "backgrounds/" + bg + ".png";
-export const presets = [
-  "#264937",
-  "#494351",
-  "#803c25",
-  "#19405d",
-  "#353556",
-  "#653964",
-  "#204322",
-  "#785113",
-].map((color, i) => ({
-  color,
-  serif: i % 2 === 0,
-  frame: i % 3,
-  decor: Math.floor(i / 3),
-  size: 54 + i * 2,
-  light: 100 + i * 2,
-}));
 export function initial(index: number, bg: string) {
   return {
     index,
@@ -60,39 +43,17 @@ export function initial(index: number, bg: string) {
     photo: "",
     churchPhoto: false,
     note: "",
-    id: "",
     tall: false,
-    ...presets[0],
+    color: "#264937",
+    serif: true,
+    frame: 0,
+    decor: 0,
+    custom: "",
+    size: 54,
+    light: 100,
   };
 }
 export type Card = ReturnType<typeof initial>;
-export type Entry = { card: Card; png: Blob };
-export async function album(
-  action: "all" | "put" | "delete",
-  item?: Entry | string,
-): Promise<Entry[]> {
-  const db = await new Promise<IDBDatabase>((resolve, reject) => {
-    const req = indexedDB.open("word-2027", 1);
-    req.onupgradeneeded = () =>
-      req.result.createObjectStore("cards", { keyPath: "card.id" });
-    req.onerror = () => reject(req.error);
-    req.onsuccess = () => resolve(req.result);
-  });
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(
-      "cards",
-      action === "all" ? "readonly" : "readwrite",
-    );
-    const store = tx.objectStore("cards");
-    tx.onabort = () => reject(tx.error);
-    if (action === "put") store.put(item);
-    if (action === "delete") store.delete(String(item));
-    const query = store.getAll();
-    tx.oncomplete = () => resolve(query.result.reverse());
-    db.close();
-  });
-}
-
 export function homeSchedule(day: string, annualIndex: number) {
   const current = schedule(day);
   const annual = day < plan[1].start;

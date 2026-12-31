@@ -1,3 +1,4 @@
+import { drawFrame, symbols } from "./ornaments";
 import { publishedText, list, url, type Card } from "./model";
 import rights from "../data/copyright.json";
 import mn from "../locales/mn.json";
@@ -49,17 +50,13 @@ async function draw(c: Card, t: typeof mn, reviewBody = "") {
     ctx.fill();
   }
   ctx.strokeStyle = ctx.fillStyle = c.color;
-  ctx.lineWidth = 4;
-  for (let i = 0; i < c.frame; i++) {
-    const d = 17 + i * 12;
-    ctx.strokeRect(d, d, 1080 - d * 2, h - d * 2);
-  }
+  drawFrame(ctx, c.frame, h);
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const v = list[c.index],
     body = publishedText(v) || reviewBody;
   const blocks: [string, number, boolean][] = [
-    [c.decor === 1 ? "✝" : c.decor === 2 ? "✦" : "", 64, true],
+    [symbols[c.decor] ?? c.custom, 64, true],
     [t === mn ? v.themeMn : v.themeKo, c.size * 1.25, true],
     [body, c.size, !!body],
     [v.referenceMn + "  ·  " + v.version, 39, true],

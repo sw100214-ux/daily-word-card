@@ -204,13 +204,11 @@ nav button:nth-child(4) .short {
   word-break: keep-all;
 }
 
-.styles,
 .swatches {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
 }
-.styles button,
 .swatches button {
   padding: 4px;
   font-size: 14px;
@@ -373,4 +371,68 @@ nav .short {
 }
 .welcome .reading {
   text-align: left;
+}
+.design {
+  display: grid;
+  gap: 6px;
+}
+.design details {
+  border: 1px solid #dce3d9;
+  border-radius: 14px;
+  background: white;
+}
+.design summary {
+  display: flex;
+  list-style: none;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 14px;
+}
+.design summary::-webkit-details-marker {
+  display: none;
+}
+.design summary:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+  flex: none;
+}
+.design details[open] summary:after {
+  transform: rotate(225deg);
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 8px;
+  gap: 6px;
+  border-top: 1px solid #dce3d9;
+}
+.choices button {
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.35;
+  gap: 4px;
+  padding: 8px 4px;
+}
+.choices button[aria-pressed="true"] {
+  background: #e6f1de;
+  border-color: #386448;
+}
+.sample {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 46px;
+  border-radius: 7px;
+  background: #f5f6ee;
+  font-size: 24px;
+  flex: none;
+}
+.sample canvas {
+  width: 32px;
+  height: 40px;
 }

@@ -1,3 +1,5 @@
+import { DesignMenu } from "./components/DesignMenu";
+import { limitSymbols } from "./utils/ornaments";
 import { PhotoPicker } from "./components/PhotoPicker";
 import { useRef, useEffect, useMemo, useState } from "react";
 import mn from "./locales/mn.json";
@@ -5,17 +7,14 @@ import ko from "./locales/ko.json";
 import plan from "./data/weekly-plan-2027.json";
 import themes from "./data/themes.json";
 import {
-  album,
   publishedText,
   backgrounds,
   dateKey,
   initial,
   list,
-  presets,
   homeSchedule,
   url,
   type Card,
-  type Entry,
 } from "./utils/model";
 import { render, showReading } from "./utils/render";
 import { Photo } from "./components/Photo";
@@ -85,7 +84,7 @@ function App() {
 
   const [lang, setLang] = useState(() => (pref("lang") === "ko" ? "ko" : "mn")),
     t = lang === "mn" ? mn : ko;
-  const [name, setName] = useState(() => pref("name"));
+  const [name] = useState(() => pref("name"));
   const [annualIndex] = useState(annualChoice);
   const [day, setDay] = useState(() => dateKey()),
     now = homeSchedule(day, annualIndex);
@@ -97,8 +96,7 @@ function App() {
     [now.index, now.bg],
   );
   const displayed = page === 0 ? homeCard : cardState;
-  const [entries, setEntries] = useState<Entry[]>([]),
-    [error, setError] = useState(false);
+  const [error, setError] = useState(false);
   const [preview, setPreview] = useState<{
     card: Card;
     locale: typeof t;
@@ -184,23 +182,6 @@ function App() {
       clearTimeout(timer);
     };
   }, [displayed, t]);
-  useEffect(() => {
-    if (page === 6)
-      album("all")
-        .then(setEntries)
-        .catch(() => setError(true));
-  }, [page]);
-  async function save() {
-    if (!png) return;
-    const card = { ...cardState, id: cardState.id || crypto.randomUUID() };
-    try {
-      setEntries(await album("put", { card, png }));
-      setCard(card);
-      go(6);
-    } catch {
-      setError(true);
-    }
-  }
   const langSwitch = (
     <select
       aria-label={t.lang}
@@ -225,26 +206,7 @@ function App() {
       />
     </label>
   );
-  const actions = (
-    <>
-      {page !== 5 && (
-        <button className="primary" onClick={() => go(5)}>
-          <Icon i={5} />
-          {t.nav[5]}
-        </button>
-      )}
-      <button disabled={!png} onClick={save}>
-        <Icon i={6} />
-        {cardState.id ? t.update : t.save}
-      </button>
-      <small>{!publishedText(v) && t.draft}</small>
-    </>
-  );
-  function select(
-    key: "frame" | "decor" | "tall" | "serif",
-    label: string,
-    options: string[],
-  ) {
+  function select(key: "tall" | "serif", label: string, options: string[]) {
     return (
       <label>
         {label}
@@ -252,10 +214,7 @@ function App() {
           value={Number(cardState[key])}
           onChange={(e) =>
             patch({
-              [key]:
-                typeof cardState[key] === "boolean"
-                  ? !!+e.target.value
-                  : +e.target.value,
+              [key]: !!+e.target.value,
             })
           }
         >
@@ -321,23 +280,6 @@ function App() {
         t={t}
         onPick={(photo, churchPhoto) => patch({ photo, churchPhoto })}
       />
-      <details open>
-        <summary>{t.style}</summary>
-        <div className="styles">
-          {presets.map((p, i) => (
-            <button
-              key={i}
-              style={{
-                color: p.color,
-                fontFamily: p.serif ? "WordSerif" : "WordSans",
-              }}
-              onClick={() => patch(p)}
-            >
-              {t.styles[i]}
-            </button>
-          ))}
-        </div>
-      </details>
       {select("serif", t.font, ["Noto Sans", "Noto Serif"])}
       <label>
         {t.size}
@@ -367,16 +309,42 @@ function App() {
           onChange={(e) => patch({ light: +e.target.value })}
         />
       </label>
-      {select("frame", t.frame, t.frames)}
-      {select("decor", t.decor, t.decs)}
-      <button
-        onClick={() =>
-          setCard({ ...initial(cardState.index, now.bg), id: cardState.id })
-        }
-      >
+      <DesignMenu
+        frame
+        label={t.frame}
+        options={t.frames}
+        value={cardState.frame}
+        onSelect={(frame) => patch({ frame })}
+      />
+      <DesignMenu
+        label={t.decor}
+        options={t.decs}
+        value={cardState.decor}
+        onSelect={(decor) => patch({ decor })}
+      />
+      {cardState.decor === 6 && (
+        <label>
+          {t.custom}
+          <input
+            type="text"
+            autoComplete="off"
+            placeholder="🕊️ 🌿 🙏"
+            value={cardState.custom}
+            onChange={(e) => patch({ custom: limitSymbols(e.target.value) })}
+          />
+        </label>
+      )}
+      <button onClick={() => setCard(initial(cardState.index, now.bg))}>
         {t.reset}
       </button>
-      {actions}
+      {png && !error ? (
+        <Photo blob={png} alt="" download={t.save} />
+      ) : (
+        <button disabled className="primary">
+          {t.save}
+        </button>
+      )}
+      <small>{t.hint}</small>
     </section>
   );
   return (
@@ -393,7 +361,7 @@ function App() {
           {[0, 1, 2, 3, 4].map((i) => (
             <button
               key={i}
-              className={i === (page === 5 ? 4 : page) ? "active" : ""}
+              className={i === page ? "active" : ""}
               aria-label={t.nav[i]}
               onClick={() => (i === 1 ? choose(now.index) : go(i))}
             >
@@ -406,7 +374,7 @@ function App() {
         <main>
           {error && <p role="alert">{t.error}</p>}
           {page !== 0 && <h1>{t.nav[page]}</h1>}
-          {[0, 1, 4, 5].includes(page) && (
+          {[0, 1, 4].includes(page) && (
             <div className={"split p" + page}>
               <div className="preview">
                 {reviewBody && (
@@ -472,7 +440,6 @@ function App() {
                     onClick={() => {
                       if (
                         cardState.index !== now.index ||
-                        cardState.id ||
                         cardState.bg !== now.bg
                       )
                         setCard(homeCard);
@@ -524,15 +491,6 @@ function App() {
                 </section>
               )}
               {page === 4 && editor}
-              {page === 5 && (
-                <section className="panel">
-                  <strong>PNG · 1080 × {cardState.tall ? 1920 : 1350}</strong>
-                  {png && <Photo alt="" blob={png} download={t.download} />}
-                  <small>{t.hint}</small>
-                  {actions}
-                  <button onClick={() => go(4)}>{t.nav[4]}</button>
-                </section>
-              )}
             </div>
           )}
           {page === 3 && (
@@ -570,57 +528,6 @@ function App() {
             </div>
           )}
           {page === 2 && weeklyCards()}
-          {page === 6 && (
-            <>
-              <p>{t.privacy}</p>
-              {!entries.length && <p>{t.empty}</p>}
-              <div className="grid">
-                {entries.map(({ card, png }) => (
-                  <section key={card.id} className="panel">
-                    <button
-                      onClick={() => {
-                        setCard(card);
-                        go(4);
-                      }}
-                    >
-                      <Photo blob={png} alt={t.nav[4]} />
-                    </button>
-                    <Photo blob={png} alt="" download={t.download} />
-                    <button
-                      onClick={async () => {
-                        if (confirm(t.sure))
-                          try {
-                            setEntries(await album("delete", card.id));
-                            if (card.id === cardState.id) patch({ id: "" });
-                          } catch {
-                            setError(true);
-                          }
-                      }}
-                    >
-                      {t.delete}
-                    </button>
-                  </section>
-                ))}
-              </div>
-            </>
-          )}
-          {page === 7 && (
-            <section className="panel">
-              <label>
-                {t.lang}
-                {langSwitch}
-              </label>
-              <label>
-                {t.name}
-                <input
-                  maxLength={30}
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </label>
-              <p>{t.privacy}</p>
-            </section>
-          )}
         </main>
       </div>
     </>
