@@ -1,3 +1,4 @@
+import { measure } from "../utils/statistics";
 import { useEffect, useRef } from "react";
 export function Photo({
   blob,
@@ -17,7 +18,12 @@ export function Photo({
     return () => URL.revokeObjectURL(u);
   }, [blob]);
   return download ? (
-    <a ref={link} className="primary" download="word-2027.png">
+    <a
+      onClick={() => measure({ event: "card_save" })}
+      ref={link}
+      className="primary"
+      download="word-2027.png"
+    >
       {download} ↓
     </a>
   ) : (

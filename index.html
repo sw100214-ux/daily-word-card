@@ -3,6 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Inert until opt-in. Run only in an isolated, opaque-origin frame. -->
+    <template id="statistics">
+      <script>
+        window.dataLayer = [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+          analytics_storage: 'denied', ad_storage: 'denied',
+          ad_user_data: 'denied', ad_personalization: 'denied'
+        });
+        gtag('set', {
+          allow_google_signals: false, allow_ad_personalization_signals: false,
+          ads_data_redaction: true, page_referrer: '',
+          page_location: 'https://sw100214-ux.github.io/daily-word-card/'
+        });
+        gtag('js', new Date());
+        window.addEventListener('message', function(e) {
+          if (e.source === parent && e.data && e.data.channel === 'word-stats') {
+            window.dataLayer.push(e.data.payload);
+          }
+        });
+      </script>
+      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T94NW75R"></script>
+    </template>
     <title>Өнөөдөр надад ирсэн Бурханы үг</title>
   </head>
   <body style="margin: 0">
