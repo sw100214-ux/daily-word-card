@@ -54,39 +54,6 @@ export function drawFrame(
         }
         ctx.restore();
       }
-  } else {
-    // Continuous angular meander inspired by Mongolian alkhan khee.
-    const band = mini ? 110 : 40;
-    ctx.lineWidth = mini ? 25 : 7;
-    for (const length of [1080, h, 1080, h]) {
-      const span = length - 2 * (margin + band);
-      const repeats = Math.round(span / (band * 1.65));
-      const step = span / repeats;
-      ctx.beginPath();
-      ctx.moveTo(margin, margin + band);
-      ctx.lineTo(margin, margin);
-      ctx.lineTo(margin + band, margin);
-      for (let i = 0; i < repeats; i++) {
-        const x = margin + band + i * step;
-        for (const [a, b] of [
-          [0, 1],
-          [0.74, 1],
-          [0.74, 0.35],
-          [0.26, 0.35],
-          [0.26, 0.66],
-          [0.49, 0.66],
-        ]) {
-          ctx.lineTo(x + a * step, margin + b * band);
-        }
-        ctx.moveTo(x + 0.74 * step, margin);
-        ctx.lineTo(x + step, margin);
-      }
-      ctx.lineTo(length - margin - band, margin + band);
-      ctx.lineTo(length - margin, margin + band);
-      ctx.stroke();
-      ctx.translate(length, 0);
-      ctx.rotate(Math.PI / 2);
-    }
   }
   ctx.restore();
 }

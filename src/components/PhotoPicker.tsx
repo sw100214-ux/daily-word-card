@@ -34,7 +34,7 @@ export function PhotoPicker({
 }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  async function pick(file: File | string) {
+  async function pick(file: File | string, churchPhoto = true) {
     setBusy(true);
     setFailed(false);
     const src = typeof file === "string" ? file : URL.createObjectURL(file);
@@ -44,7 +44,7 @@ export function PhotoPicker({
         !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)
       )
         throw Error();
-      onPick(await localCopy(src), typeof file === "string");
+      onPick(await localCopy(src), churchPhoto);
     } catch {
       setFailed(true);
     } finally {
@@ -64,7 +64,7 @@ export function PhotoPicker({
           ))}
         </div>
       )}
-      {[t.churchFile, t.photo].map((label) => (
+      {[t.churchFile, t.photo].map((label, index) => (
         <label key={label} className="file">
           {label} ＋
           <input
@@ -73,7 +73,7 @@ export function PhotoPicker({
             onChange={(e) => {
               const f = e.target.files?.[0];
               e.target.value = "";
-              if (f) void pick(f);
+              if (f) void pick(f, index === 0);
             }}
           />
         </label>

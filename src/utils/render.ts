@@ -38,12 +38,7 @@ async function draw(c: Card, t: typeof mn, reviewBody = "") {
       h - seam,
     );
   } else ctx.drawImage(img, (1080 - w) / 2, (h - y) / 2, w, y);
-  ctx.fillStyle =
-    c.light < 100
-      ? "rgba(0,0,0," + (100 - c.light) / 100 + ")"
-      : "rgba(255,255,255," + (c.light - 100) / 100 + ")";
-  ctx.fillRect(0, 0, 1080, h);
-  if (!church && (c.photo || c.light < 85)) {
+  if (!church && c.photo) {
     ctx.fillStyle = "#fffdf0db";
     ctx.beginPath();
     ctx.roundRect(64, h * 0.205, 952, h * 0.53, 32);
@@ -108,18 +103,35 @@ async function draw(c: Card, t: typeof mn, reviewBody = "") {
   }
   const center = h * (church ? (c.tall ? 0.36 : 0.3) : 0.47);
   let top = center - l.total / 2;
-  if (church) {
-    ctx.save();
-    ctx.fillStyle = "#fffdf0d9";
-    ctx.beginPath();
-    ctx.roundRect(64, top - 48, 952, l.total + 96, 36);
-    ctx.fill();
-    ctx.restore();
+  // Fade the church panel and lettering as one layer, without changing the photo or frame.
+  const opacity = 1 - c.transparency / 100;
+  const layer =
+    church && c.transparency > 0 ? document.createElement("canvas") : canvas;
+  if (layer !== canvas) {
+    layer.width = canvas.width;
+    layer.height = h;
   }
+  const ink = layer.getContext("2d")!;
+  ink.textAlign = "center";
+  ink.textBaseline = "middle";
+  ink.fillStyle = c.color;
+  if (church) {
+    ink.save();
+    ink.fillStyle = "#fffdf0d9";
+    ink.beginPath();
+    ink.roundRect(64, top - 48, 952, l.total + 96, 36);
+    ink.fill();
+    ink.restore();
+  }
+  if (!church) ink.globalAlpha = opacity;
   for (const line of l.lines) {
-    ctx.font = line.font;
-    ctx.fillText(line.text, 540, top + line.height / 2, 840);
+    ink.font = line.font;
+    ink.fillText(line.text, 540, top + line.height / 2, 840);
     top += line.height;
+  }
+  if (layer !== canvas) {
+    ctx.globalAlpha = opacity;
+    ctx.drawImage(layer, 0, 0);
   }
   return canvas;
 }

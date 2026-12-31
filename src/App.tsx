@@ -300,15 +300,22 @@ function App() {
         />
       </label>
       <label>
-        {t.light}
+        <span style={{ display: "flex", justifyContent: "space-between" }}>
+          {t.transparency}
+          <output htmlFor="transparency">{cardState.transparency}%</output>
+        </span>
         <input
           type="range"
-          min="50"
-          max="150"
-          value={cardState.light}
-          onChange={(e) => patch({ light: +e.target.value })}
+          id="transparency"
+          aria-label={t.transparency}
+          aria-valuetext={cardState.transparency + "%"}
+          min="0"
+          max="100"
+          value={cardState.transparency}
+          onChange={(e) => patch({ transparency: +e.target.value })}
         />
       </label>
+      {cardState.churchPhoto && <small>{t.churchFade}</small>}
       <DesignMenu
         frame
         label={t.frame}

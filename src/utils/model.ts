@@ -50,7 +50,7 @@ export function initial(index: number, bg: string) {
     decor: 0,
     custom: "",
     size: 54,
-    light: 100,
+    transparency: 0,
   };
 }
 export type Card = ReturnType<typeof initial>;
