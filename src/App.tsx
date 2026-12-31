@@ -56,17 +56,33 @@ function pref(key: string) {
 }
 function annualChoice() {
   const key = "annual-word-2027";
-  const saved = pref(key);
-  const index = list.findIndex((x) => x.id === saved);
-  if (index >= 0) return index;
-  const choice = Math.floor(Math.random() * list.length);
+  const sessionKey = key + "-session";
   try {
-    localStorage.setItem(key, list[choice].id);
+    const current = sessionStorage.getItem(sessionKey);
+    const index = list.findIndex((x) => x.id === current);
+    if (index >= 0) return index;
+  } catch {
+    /* Keep working when session storage is disabled. */
+  }
+  const previous = pref(key);
+  const candidates = list
+    .map((_, i) => i)
+    .filter((i) => list[i].id !== previous);
+  const choice = candidates[Math.floor(Math.random() * candidates.length)];
+  try {
+    sessionStorage.setItem(sessionKey, list[choice].id);
   } catch {
     /* In-memory choice for this visit. */
   }
+  try {
+    localStorage.setItem(key, list[choice].id);
+  } catch {
+    /* Repeat prevention requires persistent storage. */
+  }
   return choice;
 }
+// Draw once per document, outside React's StrictMode render cycle.
+const annualIndex = homeSchedule(dateKey(), 0).annual ? annualChoice() : 0;
 type Reading = { body: string; source: string; reference: string };
 function App() {
   const [readings, setReadings] = useState<Record<string, Reading>>({});
@@ -85,7 +101,6 @@ function App() {
   const [lang, setLang] = useState(() => (pref("lang") === "ko" ? "ko" : "mn")),
     t = lang === "mn" ? mn : ko;
   const [name] = useState(() => pref("name"));
-  const [annualIndex] = useState(annualChoice);
   const [day, setDay] = useState(() => dateKey()),
     now = homeSchedule(day, annualIndex);
   const [page, setPage] = useState(0);
@@ -148,8 +163,15 @@ function App() {
     go(1);
   }
   useEffect(() => {
-    const timer = setInterval(() => setDay(dateKey()), 30000);
-    return () => clearInterval(timer);
+    const refreshDay = () => setDay(dateKey());
+    const timer = setInterval(refreshDay, 30000);
+    window.addEventListener("pageshow", refreshDay);
+    document.addEventListener("visibilitychange", refreshDay);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("pageshow", refreshDay);
+      document.removeEventListener("visibilitychange", refreshDay);
+    };
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
