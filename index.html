@@ -6,7 +6,7 @@
     <!-- Inert until opt-in. Run only in an isolated, opaque-origin frame. -->
     <template id="statistics">
       <script>
-        window.dataLayer = [];
+        window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('consent', 'default', {
           analytics_storage: 'denied', ad_storage: 'denied',
@@ -20,11 +20,12 @@
         gtag('js', new Date());
         window.addEventListener('message', function(e) {
           if (e.source === parent && e.data && e.data.channel === 'word-stats') {
-            window.dataLayer.push(e.data.payload);
+            const { event, ...params } = e.data.payload;
+            gtag("event", event, { ...params, send_to: "G-H12R3X7MML" });
           }
         });
       </script>
-      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T94NW75R"></script>
+      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC8FHVB3"></script>
     </template>
     <title>Өнөөдөр надад ирсэн Бурханы үг</title>
   </head>
