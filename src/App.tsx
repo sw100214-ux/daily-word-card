@@ -85,6 +85,13 @@ function annualChoice() {
 const annualIndex = homeSchedule(dateKey(), 0).annual ? annualChoice() : 0;
 type Reading = { body: string; source: string; reference: string };
 function App() {
+  useEffect(() => {
+    try {
+      localStorage.removeItem("name");
+    } catch {
+      // The retired name preference is never displayed, even if storage is blocked.
+    }
+  }, []);
   const [readings, setReadings] = useState<Record<string, Reading>>({});
   useEffect(() => {
     if (import.meta.env.DEV) {
@@ -100,7 +107,6 @@ function App() {
 
   const [lang, setLang] = useState(() => (pref("lang") === "ko" ? "ko" : "mn")),
     t = lang === "mn" ? mn : ko;
-  const [name] = useState(() => pref("name"));
   const [day, setDay] = useState(() => dateKey()),
     now = homeSchedule(day, annualIndex);
   const [page, setPage] = useState(0);
@@ -178,11 +184,10 @@ function App() {
     document.title = t.title;
     try {
       localStorage.setItem("lang", lang);
-      localStorage.setItem("name", name);
     } catch {
       setError(true);
     }
-  }, [lang, name, t]);
+  }, [lang, t]);
   useEffect(() => {
     let active = true;
     const timer = setTimeout(
@@ -440,10 +445,7 @@ function App() {
                       2027 / {v.week} {t.week}
                     </small>
                   )}
-                  <h1>
-                    {name && name + ", "}
-                    {t.title}
-                  </h1>
+                  <h1>{t.title}</h1>
                   <strong>
                     {theme} · {v.referenceMn} · {v.version}
                   </strong>
