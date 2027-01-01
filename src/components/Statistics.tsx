@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { start } from "../utils/statistics";
+import { clearAnalyticsCookies, start } from "../utils/statistics";
 
 export function Statistics({ labels }: { labels: string[] }) {
   const [state, setState] = useState<"ask" | "off" | "on">("ask");
   useEffect(() => {
     if (state === "on") return start();
+    if (state === "off") clearAnalyticsCookies();
   }, [state]);
   return (
     <aside className="statistics">
