@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Daily Word Card</title>
+    <script>
+      window.dataLayer = [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      let started = false;
+      window.addEventListener("message", ({ origin, source, data }) => {
+        if (
+          parent === window ||
+          source !== parent ||
+          origin !== location.origin
+        )
+          return;
+        if (!started && data === "start-word-stats") {
+          started = true;
+          gtag("consent", "default", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          });
+          gtag("set", {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            ads_data_redaction: true,
+            page_referrer: "",
+            page_location: "https://sw100214-ux.github.io/daily-word-card/",
+          });
+          gtag("js", new Date());
+          const script = document.createElement("script");
+          script.async = true;
+          script.src =
+            "https://www.googletagmanager.com/gtm.js?id=GTM-WC8FHVB3";
+          document.head.append(script);
+          return;
+        }
+        if (!started || data?.channel !== "word-stats" || !data.payload) return;
+        const { event, verse_week, ui_language } = data.payload;
+        const params = { send_to: "G-H12R3X7MML" };
+        if (
+          event === "verse_view" &&
+          Number.isInteger(verse_week) &&
+          verse_week >= 1 &&
+          verse_week <= 52
+        ) {
+          params.verse_week = verse_week;
+        } else if (
+          event === "language_select" &&
+          ["ko", "mn"].includes(ui_language)
+        ) {
+          params.ui_language = ui_language;
+        } else if (event !== "card_save") {
+          return;
+        }
+        gtag("event", event, params);
+      });
+    </script>
+  </head>
+  <body></body>
+</html>

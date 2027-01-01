@@ -9,28 +9,26 @@ export function measure(metric: Metric) {
 }
 
 export function start() {
-  const template = document.querySelector<HTMLTemplateElement>("#statistics");
-  if (!template) return;
   const frame = document.createElement("iframe");
   frame.hidden = true;
   frame.title = "Google Tag Manager";
-  frame.sandbox.add("allow-scripts");
   frame.referrerPolicy = "no-referrer";
-  // An opaque origin prevents the tag from accessing the app's DOM and storage.
+  // A separate same-origin document lets us unload GTM without losing edits.
   const queue: Metric[] = [];
   const post = (payload: Metric) =>
-    frame.contentWindow?.postMessage({ channel: "word-stats", payload }, "*");
+    frame.contentWindow?.postMessage(
+      { channel: "word-stats", payload },
+      location.origin,
+    );
   send = (metric) => {
     if (queue.length < 50) queue.push(metric);
   };
   frame.onload = () => {
+    frame.contentWindow?.postMessage("start-word-stats", location.origin);
     send = post;
     queue.splice(0).forEach(post);
   };
-  frame.srcdoc =
-    '<html><head><meta name="referrer" content="no-referrer">' +
-    template.innerHTML +
-    "</head><body></body></html>";
+  frame.src = import.meta.env.BASE_URL + "statistics.html";
   document.body.append(frame);
   return () => {
     send = undefined;
@@ -38,4 +36,3 @@ export function start() {
     frame.remove();
   };
 }
-
