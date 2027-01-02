@@ -34,21 +34,17 @@ export function PhotoPicker({
 }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  async function pick(file: File | string, churchPhoto = true) {
+  async function pick(file: File, churchPhoto: boolean) {
     setBusy(true);
     setFailed(false);
-    const src = typeof file === "string" ? file : URL.createObjectURL(file);
+    const src = URL.createObjectURL(file);
     try {
-      if (
-        typeof file !== "string" &&
-        !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)
-      )
-        throw Error();
+      if (!/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)) throw Error();
       onPick(await localCopy(src), churchPhoto);
     } catch {
       setFailed(true);
     } finally {
-      if (typeof file !== "string") URL.revokeObjectURL(src);
+      URL.revokeObjectURL(src);
       setBusy(false);
     }
   }
@@ -58,7 +54,7 @@ export function PhotoPicker({
       {gallery.length > 0 && (
         <div className="swatches">
           {gallery.map((src, i) => (
-            <button key={src} onClick={() => pick(src)}>
+            <button key={src} onClick={() => onPick(src, true)}>
               <img src={src} alt={t.church + " " + (i + 1)} />
             </button>
           ))}

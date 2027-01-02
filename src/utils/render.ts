@@ -22,6 +22,7 @@ async function draw(c: Card, t: typeof mn, reviewBody = "") {
   const w = img.width * scale,
     y = img.height * scale;
   const church = Boolean(c.photo && c.churchPhoto);
+  if (church) ctx.imageSmoothingQuality = "high";
   if (!c.photo) {
     // Fit the full width, extending only the blank writing area between the artwork.
     for (const band of seasonalBands(

@@ -1,5 +1,3 @@
-import { measure } from "./utils/statistics";
-import { Statistics } from "./components/Statistics";
 import { DesignMenu } from "./components/DesignMenu";
 import { limitSymbols } from "./utils/ornaments";
 import { PhotoPicker } from "./components/PhotoPicker";
@@ -168,7 +166,6 @@ function App() {
   }
   function choose(index: number) {
     if (cardState.index !== index) setCard(initial(index, now.bg));
-    measure({ event: "verse_view", verse_week: list[index].week });
     go(1);
   }
   useEffect(() => {
@@ -219,7 +216,6 @@ function App() {
       onChange={(e) => {
         const language = e.target.value === "ko" ? "ko" : "mn";
         setLang(language);
-        measure({ event: "language_select", ui_language: language });
       }}
     >
       <option value="mn">Монгол</option>
@@ -566,7 +562,6 @@ function App() {
             </div>
           )}
           {page === 2 && weeklyCards()}
-          {import.meta.env.PROD && <Statistics labels={t.stats} />}
         </main>
       </div>
     </>
